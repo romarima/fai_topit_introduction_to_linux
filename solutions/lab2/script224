@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+count=0
+
+while true; do
+	read line
+
+	count=$(( count + 1 ))
+
+	if (( line % 2 == 0 )); then
+		break
+	fi
+done
+
+echo "$count"

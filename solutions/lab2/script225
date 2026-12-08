@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+for app in nano vi links; do
+	if ! which "$app" >/dev/null 2>&1; then
+		echo "Программа $app отсутствует"
+		exit 0
+	fi
+done
+
+
+
+while true; do
+	echo "1) nano"
+	echo "2) vi"
+	echo "3) links"
+	echo "4) exit"
+	read -p "Выбор: " choice
+
+	case "$choice" in
+		1) nano ;;
+		2) vi ;;
+		3) links ;;
+		4) exit 0 ;;
+		*) echo "Такого варианта нет" ;;
+	esac
+
+done

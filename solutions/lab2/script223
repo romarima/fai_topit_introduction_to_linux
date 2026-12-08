@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+result=""
+
+while true; do
+	read -r line
+	if [ "$line" = "q" ]; then
+		break
+	fi
+	result="${result}${line} "
+done
+
+echo "$result"

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+operations=500
+num="12345.6789101112"
+start=$(date +%s%N)
+
+for (( i = 0; i < operations; i++ )); do
+	echo "scale=10; $num * $num" | bc >/dev/null
+done
+
+end=$(date +%s%N)
+time_nano=$(( end - start ))
+time_sec=$(echo "scale=6; $time_nano / 1000000000" | bc)
+flops=$(echo "scale=2; $operations / $time_sec" | bc)
+
+echo "Количество операций - $operations"
+echo "Затраченное время - $time_sec sec"
+echo "Производительность - $flops FLOPS"

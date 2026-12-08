@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+
+if [ "$#" -ne 3 ]; then
+	echo "Передано не 3 аргумента"
+	exit 1
+fi
+
+file="$1"
+mode="$2"
+lines="$3"
+
+case "$mode" in
+	h)
+		head -n "$lines" "$file" 2>/dev/null
+		;;
+	t)
+		tail -n "$lines" "$file" 2>/dev/null
+		;;
+	*)
+		echo "Неверный вариант режима"
+		exit 1
+		;;
+esac

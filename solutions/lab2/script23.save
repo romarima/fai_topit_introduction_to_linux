@@ -1,0 +1,14 @@
+!#/usr/bin/env bash
+
+num="12345.6789101112"
+operations=500
+start=$(date +%s%N)
+
+for ((i = 0; i<operations; i++)); do
+	echo "scale=10; $num * $num" | bc >/dev/null
+done
+
+end=$(date +%s%N)
+nano_time=$((start - end))
+time_sec=$( echo "scale=6; $nano_time / 1000000000" | bc )
+flops=$( echo ""scale=2; $io )

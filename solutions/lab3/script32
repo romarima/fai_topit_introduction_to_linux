@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+while true; do
+	echo "$(date '+%F %T') PID=$$ PPID=$PPID" >> /home/roman/lab3/script32.log
+	sleep 2
+done

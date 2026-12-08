@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+if [ "$#" -ne 3 ]; then
+	echo "Передано не 3 числа"
+	exit 1
+fi
+
+maximum=$1
+
+if [ "$2" -gt "$maximum" ]; then
+	maximum=$2
+fi
+
+if [ "$3" -gt "$maximum" ]; then
+	maximum=$3
+fi
+
+echo "Максимальное число - $maximum"
